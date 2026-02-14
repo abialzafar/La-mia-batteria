@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚡ Dr. Sarkar's Valentine Physics Lab ⚡</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            background-color: rgba(255, 255, 255, 0.95);
+            width: 100%;
+            max-width: 600px;
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border: 3px solid #ffd700;
+        }
+
+        /* Battery charging animation */
+        .battery-container {
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .battery {
+            width: 50px;
+            height: 25px;
+            border: 2px solid #333;
+            border-radius: 5px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .battery::after {
+            content: '';
+            position: absolute;
+            right: -5px;
+            top: 5px;
+            width: 5px;
+            height: 10px;
+            background-color: #333;
+            border-radius: 0 2px 2px 0;
+        }
+
+        .battery-level {
+            height: 100%;
+            width: 100%;
+            background: linear-gradient(90deg, #4CAF50, #8BC34A);
+            animation: chargePulse 2s infinite;
+        }
+
+        @keyframes chargePulse {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; box-shadow: 0 0 10px #4CAF50; }
+        }
+
+        .header {
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #1a2a6c;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .subtitle {
+            color: #b21f1f;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .question-container {
+            min-height: 200px;
+            margin: 30px 0;
+            padding: 20px;
+            background: linear-gradient(145deg, #f0f0f0, #ffffff);
+            border-radius: 20px;
+            box-shadow: inset 5px 5px 10px #d0d0d0, inset -5px -5px 10px #ffffff;
+        }
+
+        .question {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #1a2a6c;
+            margin-bottom: 30px;
+            line-height: 1.4;
+        }
+
+        .options {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .option-btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            min-width: 140px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .option-yes {
+            background: linear-gradient(145deg, #4CAF50, #45a049);
+            color: white;
+        }
+
+        .option-no {
+            background: linear-gradient(145deg, #f44336, #d32f2f);
+            color: white;
+        }
+
+        .option-special {
+            background: linear-gradient(145deg, #FFD700, #FFA500);
+            color: #1a2a6c;
+        }
+
+        .option-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .option-btn:active {
+            transform: scale(0.98);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background-color: #e0e0e0;
+            border-radius: 10px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4CAF50, #FFD700);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .question-counter {
+            font-size: 1rem;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .scientist-emoji {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .final-section {
+            display: none;
+            animation: fadeIn 1s ease;
+        }
+
+        .valentine-pic {
+            width: 100%;
+            max-width: 300px;
+            height: 300px;
+            margin: 20px auto;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 4px solid #FFD700;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .valentine-pic img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .final-message {
+            font-size: 2rem;
+            color: #1a2a6c;
+            margin: 20px 0;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        .fun-fact {
+            background: linear-gradient(145deg, #1a2a6c, #b21f1f);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-size: 1.1rem;
+        }
+
+        .reset-btn {
+            background-color: #666;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 10px 20px;
+            margin-top: 20px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .reset-btn:hover {
+            background-color: #888;
+            transform: scale(1.05);
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="battery-container">
+            <span>❤️ Charge</span>
+            <div class="battery">
+                <div class="battery-level" style="width: 100%"></div>
+            </div>
+        </div>
+
+        <div class="header">
+            <div class="scientist-emoji">⚡🧪🔬</div>
+            <h1>Dr. Sarkar's Valentine Lab</h1>
+            <p class="subtitle">Material Science & Battery Research Edition</p>
+        </div>
+
+        <div class="progress-bar">
+            <div id="progressFill" class="progress-fill"></div>
+        </div>
+        <div class="question-counter" id="questionCounter">Question 1 of 10</div>
+
+        <!-- Question Container -->
+        <div id="questionContainer" class="question-container">
+            <div id="question" class="question">Are you Dr. Sarkar?</div>
+            <div id="options" class="options">
+                <button class="option-btn option-yes" onclick="handleAnswer('yes')">
+                    <i class="fas fa-check-circle"></i> Yes
+                </button>
+                <button class="option-btn option-no" onclick="handleAnswer('no')">
+                    <i class="fas fa-times-circle"></i> No
+                </button>
+            </div>
+        </div>
+
+        <!-- Final Section (hidden initially) -->
+        <div id="finalSection" class="final-section">
+            <h2 style="color: #b21f1f; margin-bottom: 20px;">⚡ Experiment Complete! ⚡</h2>
+            
+            <div class="valentine-pic">
+                <img id="valentineImage" src="photo.jpeg" alt="Dr. Sarkar's Valentine">
+            </div>
+
+            <div class="final-message">
+                ❤️ Will you be my Valentine? ❤️
+            </div>
+
+            <div class="fun-fact">
+                <i class="fas fa-flask"></i> Dear Dr. Sarkar,<br><br>
+                Just like lithium ions in a battery, my heart ions are moving towards you! 
+                You have the highest electrochemical potential in my heart! <br><br>
+                ⚡ You're the cathode to my anode! ⚡<br>
+                Without you, my circuit is incomplete!<br><br>
+                💕 Will you be my Valentine? 💕
+            </div>
+
+            <div style="margin: 30px 0; font-size: 1.2rem; color: #666;">
+                <i class="fas fa-music"></i> Playing: Your special song...
+            </div>
+
+            <button class="reset-btn" onclick="resetQuestionnaire()">
+                <i class="fas fa-redo-alt"></i> Run Experiment Again
+            </button>
+        </div>
+
+        <div style="margin-top: 20px; font-size: 0.9rem; color: #888;">
+            <i class="fas fa-microscope"></i> A Scientific Approach to Love ❤️
+        </div>
+    </div>
+
+    <!-- Audio Element - Using music.mp3 from your folder -->
+    <audio id="valentineMusic" loop>
+        <source src="music.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <script>
+        // Questions array with Dr. Sarkar's name
+        const questions = [
+            {
+                text: "Are you Dr. Sarkar?",
+                type: "yesno"
+            },
+            {
+                text: "Do you like coffee more than tea?",
+                type: "yesno"
+            },
+            {
+                text: "Is Lithium your favorite battery material?",
+                type: "yesno"
+            },
+            {
+                text: "Do you prefer cats over dogs?",
+                type: "yesno"
+            },
+            {
+                text: "Is Quantum Mechanics fascinating?",
+                type: "yesno"
+            },
+            {
+                text: "Do you believe in love at first sight?",
+                type: "yesno"
+            },
+            {
+                text: "Is graphene the future of batteries?",
+                type: "yesno"
+            },
+            {
+                text: "Do you like working late in the lab?",
+                type: "yesno"
+            },
+            {
+                text: "Is chocolate your weakness?",
+                type: "yesno"
+            },
+            {
+                text: "Ready for the final question, Dr. Sarkar?",
+                type: "final"
+            }
+        ];
+
+        // Final Valentine question with 3 options
+        const finalQuestion = {
+            text: "Dr. Sarkar, will you be my Valentine?",
+            options: [
+                { text: "YES", icon: "fa-heart", class: "option-yes" },
+                { text: "YES YES", icon: "fa-heart", class: "option-special" },
+                { text: "YES YES YES", icon: "fa-heart", class: "option-special" }
+            ]
+        };
+
+        let currentQuestion = 0;
+        let answers = [];
+
+        // DOM elements
+        const questionEl = document.getElementById('question');
+        const optionsEl = document.getElementById('options');
+        const progressFill = document.getElementById('progressFill');
+        const questionCounter = document.getElementById('questionCounter');
+        const questionContainer = document.getElementById('questionContainer');
+        const finalSection = document.getElementById('finalSection');
+        const valentineMusic = document.getElementById('valentineMusic');
+
+        // Initialize
+        displayQuestion(0);
+
+        function handleAnswer(answer) {
+            // Store answer
+            answers.push(answer);
+            
+            // Move to next question
+            currentQuestion++;
+            
+            // Update progress
+            updateProgress();
+            
+            // Check if we've completed all questions
+            if (currentQuestion >= questions.length) {
+                showFinalQuestion();
+            } else {
+                // Show next question
+                displayQuestion(currentQuestion);
+            }
+        }
+
+        function displayQuestion(index) {
+            const q = questions[index];
+            questionEl.textContent = q.text;
+            
+            // Update options based on question type
+            if (q.type === "yesno") {
+                optionsEl.innerHTML = `
+                    <button class="option-btn option-yes" onclick="handleAnswer('yes')">
+                        <i class="fas fa-check-circle"></i> Yes
+                    </button>
+                    <button class="option-btn option-no" onclick="handleAnswer('no')">
+                        <i class="fas fa-times-circle"></i> No
+                    </button>
+                `;
+            } else if (q.type === "final") {
+                showFinalQuestion();
+            }
+            
+            updateCounter();
+        }
+
+        function showFinalQuestion() {
+            questionEl.textContent = finalQuestion.text;
+            
+            optionsEl.innerHTML = `
+                <button class="option-btn ${finalQuestion.options[0].class}" onclick="handleValentineAnswer('yes')">
+                    <i class="fas ${finalQuestion.options[0].icon}"></i> ${finalQuestion.options[0].text}
+                </button>
+                <button class="option-btn ${finalQuestion.options[1].class}" onclick="handleValentineAnswer('yes yes')">
+                    <i class="fas ${finalQuestion.options[1].icon}"></i> ${finalQuestion.options[1].text}
+                </button>
+                <button class="option-btn ${finalQuestion.options[2].class}" onclick="handleValentineAnswer('yes yes yes')">
+                    <i class="fas ${finalQuestion.options[2].icon}"></i> ${finalQuestion.options[2].text}
+                </button>
+            `;
+        }
+
+        function handleValentineAnswer(answer) {
+            // Hide question container, show final section
+            questionContainer.style.display = 'none';
+            finalSection.style.display = 'block';
+            
+            // Play music
+            playMusic();
+            
+            // Create celebration animation
+            createCelebration();
+            
+            // Store final answer
+            console.log("Dr. Sarkar's answer:", answer);
+        }
+
+        function playMusic() {
+            // Try to play music
+            valentineMusic.play().catch(e => {
+                console.log("Auto-play prevented. Click anywhere to play music.");
+                
+                // Add one-time click listener to play music
+                document.body.addEventListener('click', function playOnClick() {
+                    valentineMusic.play();
+                    document.body.removeEventListener('click', playOnClick);
+                }, { once: true });
+            });
+        }
+
+        function updateProgress() {
+            const progress = (currentQuestion / questions.length) * 100;
+            progressFill.style.width = progress + '%';
+        }
+
+        function updateCounter() {
+            questionCounter.textContent = `Question ${currentQuestion + 1} of ${questions.length}`;
+        }
+
+        function resetQuestionnaire() {
+            currentQuestion = 0;
+            answers = [];
+            questionContainer.style.display = 'block';
+            finalSection.style.display = 'none';
+            progressFill.style.width = '0%';
+            displayQuestion(0);
+            
+            // Stop music
+            valentineMusic.pause();
+            valentineMusic.currentTime = 0;
+        }
+
+        function createCelebration() {
+            const container = document.querySelector('.container');
+            
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const particle = document.createElement('div');
+                    particle.innerHTML = i % 2 === 0 ? '⚡' : '❤️';
+                    particle.style.position = 'absolute';
+                    particle.style.fontSize = Math.random() * 25 + 15 + 'px';
+                    particle.style.left = Math.random() * 100 + '%';
+                    particle.style.top = Math.random() * 100 + '%';
+                    particle.style.opacity = '0.8';
+                    particle.style.zIndex = '5';
+                    particle.style.animation = `floatParticle ${Math.random() * 2 + 3}s ease-in forwards`;
+                    
+                    container.appendChild(particle);
+                    
+                    setTimeout(() => {
+                        if (particle.parentNode) {
+                            particle.remove();
+                        }
+                    }, 5000);
+                }, i * 100);
+            }
+            
+            // Add CSS for particle animation
+            if (!document.querySelector('#particleAnimation')) {
+                const style = document.createElement('style');
+                style.id = 'particleAnimation';
+                style.textContent = `
+                    @keyframes floatParticle {
+                        0% { transform: translateY(0) rotate(0deg); opacity: 0.8; }
+                        100% { transform: translateY(-150px) rotate(360deg); opacity: 0; }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+        }
+
+        // Battery animation effect
+        const batteryLevel = document.querySelector('.battery-level');
+        setInterval(() => {
+            batteryLevel.style.width = Math.floor(Math.random() * 30 + 70) + '%';
+        }, 3000);
+
+        // Preload image
+        window.addEventListener('load', function() {
+            const img = new Image();
+            img.src = 'photo.jpeg';
+        });
+    </script>
+</body>
+</html>
